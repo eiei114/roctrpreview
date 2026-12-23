@@ -1,0 +1,46 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - name: Build every platform
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mkdir dist
+          build() { # GOOS GOARCH name-in-asset
+            local name="ctrpreview-$version-$3" exe=ctrpreview
+            if [ "$1" = windows ]; then exe=ctrpreview.exe; fi
+            mkdir "$name"
+            CGO_ENABLED=0 GOOS=$1 GOARCH=$2 go build -trimpath -ldflags "-s -w -X main.version=$version" -o "$name/$exe" .
+            cp README.md LICENSE "$name/"
+            if [ "$1" = windows ]; then
+              (cd "$name" && zip -q "../dist/$name.zip" ./*)
+            else
+              tar -czf "dist/$name.tar.gz" -C "$name" .
+            fi
+          }
+          build darwin arm64 macos-aarch64
+          build darwin amd64 macos-x86_64
+          build linux arm64 linux-aarch64
+          build linux amd64 linux-x86_64
+          build windows amd64 windows-x86_64
+          cd dist && sha256sum ./* > SHA256SUMS
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "ctrpreview ${GITHUB_REF_NAME#v}" --generate-notes

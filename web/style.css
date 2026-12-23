@@ -1,0 +1,877 @@
+:root {
+  --font: "Builder Sans", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+
+  /* Roblox Foundation — light theme */
+  --surface-0: #ffffff;
+  --surface-100: #f7f7f8;
+  --surface-200: #f0f0f2;
+  --surface-300: #e9e9ec;
+  --stroke: #e3e3e5;
+  --stroke-strong: #c9cbd3;
+  --content-emphasis: #202227;
+  --content-default: #494d5a;
+  --content-muted: #6a6f81;
+  --content-placeholder: #6a6f81;
+  --blue: #335fff;
+  --blue-hover: #1446ff;
+  --blue-soft: #ebf1ff;
+  --fill-100: rgba(27, 37, 75, 0.08);
+  --fill-200: rgba(27, 37, 75, 0.12);
+  --fill-300: rgba(27, 37, 75, 0.18);
+  --logo-color: #393b3d;
+  --shimmer-a: #e9e9ed;
+  --shimmer-b: #f5f5f7;
+  --success: #39c582;
+  --danger: #df281f;
+  --gold: #f0c000;
+  --shadow-menu: 0 4px 16px rgba(18, 18, 21, 0.16);
+  --header-h: 40px;
+  --sidebar-w: 175px;
+  --feed-w: 1232px;
+  --arrow-bg: rgba(255, 255, 255, 0.96);
+  --arrow-fg: #202227;
+}
+
+[data-theme="dark"] {
+  --surface-0: #121215;
+  --surface-100: #191a1f;
+  --surface-200: #202227;
+  --surface-300: #272930;
+  --stroke: #202227;
+  --stroke-strong: #3d4048;
+  --content-emphasis: #f7f7f8;
+  --content-default: #d5d7dd;
+  --content-muted: #bcbec8;
+  --content-placeholder: #6a6f81;
+  --blue: #335fff;
+  --blue-hover: #1446ff;
+  --blue-soft: rgba(51, 95, 255, 0.16);
+  --fill-100: rgba(208, 217, 251, 0.12);
+  --fill-200: rgba(208, 217, 251, 0.16);
+  --fill-300: rgba(208, 217, 251, 0.22);
+  --logo-color: #f7f7f8;
+  --shimmer-a: #202227;
+  --shimmer-b: #2a2c33;
+  --shadow-menu: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --arrow-bg: #272930;
+  --arrow-fg: #f7f7f8;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--content-emphasis);
+  background: var(--surface-0);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font-family: inherit; }
+img { display: block; }
+svg { display: block; }
+::selection { background: rgba(51, 95, 255, 0.25); }
+
+/* ────────────────────────────────────────
+   TOP BAR (40px, like roblox.com)
+──────────────────────────────────────── */
+.TopBar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  z-index: 120;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) auto minmax(0, 1fr) auto;
+  align-items: center;
+  background: var(--surface-100);
+  border-bottom: 1px solid var(--stroke);
+  padding-right: 12px;
+}
+.LogoCell {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+.LogoBtn {
+  display: inline-flex;
+  align-items: center;
+  color: var(--logo-color);
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.LogoBtn { font-size: 18px; font-weight: 800; white-space: nowrap; }
+.TopNav {
+  display: flex;
+  align-items: stretch;
+  height: var(--header-h);
+}
+.TopNavItem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--content-emphasis);
+  border-bottom: 2px solid transparent;
+  border-top: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.1s ease;
+}
+.TopNavItem:hover { border-bottom-color: var(--content-emphasis); }
+.TopNavItem.Active { border-bottom-color: var(--content-emphasis); font-weight: 600; }
+
+.TopSearchCell {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 16px;
+}
+.TopSearch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 480px;
+  height: 28px;
+}
+.TopSearchIcon {
+  position: absolute;
+  left: 9px;
+  width: 18px; height: 18px;
+  color: var(--content-emphasis);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.SearchInput {
+  width: 100%;
+  height: 28px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--fill-100);
+  color: var(--content-emphasis);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  padding: 5px 30px 5px 33px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.SearchInput::placeholder { color: var(--content-muted); opacity: 1; }
+.SearchInput:hover { background: var(--fill-200); }
+.SearchInput:focus {
+  background: var(--surface-0);
+  border-color: var(--content-emphasis);
+}
+.SearchInput::-webkit-search-cancel-button { display: none; }
+
+.TopRight {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+.HeaderBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--fill-100);
+  color: var(--content-emphasis);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s ease;
+}
+.HeaderBtn:hover { background: var(--fill-200); }
+.HeaderBtn svg { width: 18px; height: 18px; }
+.HeaderIconBtn {
+  position: relative;
+  width: 32px; height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--content-emphasis);
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+.HeaderIconBtn:hover { background: var(--fill-100); }
+.HeaderIconBtn svg { width: 20px; height: 20px; }
+.RobuxChip {
+  width: auto;
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 4px;
+}
+.RobuxChip svg { width: 18px; height: 18px; color: var(--gold); }
+.NotifDot {
+  position: absolute;
+  top: 5px; right: 5px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+  border: 2px solid var(--surface-100);
+  box-sizing: content-box;
+}
+.HeaderAvatar {
+  width: 28px; height: 28px;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface-300);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.HeaderAvatar svg { width: 100%; height: 100%; color: var(--content-muted); }
+
+/* ────────────────────────────────────────
+   LEFT SIDE NAV
+──────────────────────────────────────── */
+.SideNav {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  z-index: 60;
+  background: var(--surface-0);
+  border-right: 1px solid var(--stroke);
+  padding: 10px 0;
+  overflow-y: auto;
+}
+.SideNav::-webkit-scrollbar { width: 6px; }
+.SideNav::-webkit-scrollbar-thumb { background: var(--fill-200); border-radius: 3px; }
+.SideNavItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px 0 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--content-default);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 0 transparent;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+.SideNavItem svg { width: 20px; height: 20px; flex-shrink: 0; }
+.SideNavItem:hover {
+  background: var(--fill-100);
+  color: var(--content-emphasis);
+}
+.SideNavItem.Active {
+  color: var(--content-emphasis);
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 0 var(--content-emphasis);
+}
+
+/* ────────────────────────────────────────
+   MAIN FEED
+──────────────────────────────────────── */
+.Main {
+  margin-left: var(--sidebar-w);
+  padding-top: var(--header-h);
+  min-height: 100vh;
+  background: var(--surface-0);
+}
+.Feed {
+  width: min(var(--feed-w), calc(100vw - var(--sidebar-w) - 64px));
+  margin: 0 auto;
+  padding: 20px 0 72px;
+}
+.PageView { display: none; }
+.PageView.Show { display: block; }
+.PageTitle {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--content-emphasis);
+  padding: 4px 0 16px;
+}
+.PageHeaderRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 4px;
+}
+.FilterPills {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 16px;
+  flex-wrap: wrap;
+}
+.FilterPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke-strong);
+  background: transparent;
+  color: var(--content-default);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: default;
+}
+.FilterPill.Active {
+  background: var(--surface-300);
+  border-color: transparent;
+  color: var(--content-emphasis);
+}
+
+.Section { margin-bottom: 32px; }
+.SectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 33px;
+  margin-bottom: 12px;
+  padding-bottom: 5px;
+}
+.SectionTitle {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--content-emphasis);
+}
+.SeeAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--content-default);
+  cursor: pointer;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+.SeeAll:hover { background: var(--fill-100); color: var(--content-emphasis); }
+.SeeAll svg { width: 16px; height: 16px; }
+
+/* Carousels */
+.CarouselWrap { position: relative; }
+.Carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--cols, 6) - 1) * 16px) / var(--cols, 6));
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 6px;
+  padding: 6px;
+  margin: -6px;
+  scrollbar-width: none;
+}
+.Carousel::-webkit-scrollbar { display: none; }
+.Carousel > * { scroll-snap-align: start; }
+.Carousel.ContinueRow { --cols: 6; }
+.Carousel.SquareRow { grid-auto-columns: 150px; }
+
+.ArrowBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--arrow-bg);
+  color: var(--arrow-fg);
+  box-shadow: var(--shadow-menu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, background 0.1s ease;
+}
+.ArrowBtn.ArrowPrev { left: -14px; }
+.ArrowBtn.ArrowNext { right: -14px; }
+.ArrowBtn.Visible { opacity: 1; pointer-events: auto; }
+.ArrowBtn:hover { background: var(--surface-300); }
+.ArrowBtn svg { width: 20px; height: 20px; }
+
+/* Wide grid (Recommended For You / Today's Picks) */
+.WideGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 16px;
+  padding: 6px;
+  margin: -6px;
+}
+.WideTile {
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.WideTileThumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--fill-100);
+  margin-bottom: 8px;
+}
+.WideTileThumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.15s ease-out;
+}
+.WideTile:hover .WideTileThumb img { transform: scale(1.02); }
+.WideTileName {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--content-emphasis);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.WideTileMeta, .GameTileMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--content-default);
+}
+.MetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.MetaItem svg {
+  width: 14px; height: 14px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* Square tiles */
+.GameTile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.GameTileThumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--fill-100);
+  margin-bottom: 6px;
+}
+.GameTileThumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.15s ease-out;
+}
+.GameTile:hover .GameTileThumb img { transform: scale(1.02); }
+.GameTileName {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--content-emphasis);
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 44px;
+  word-break: break-word;
+}
+.GameTileMeta { height: 20px; }
+
+/* User's game highlight */
+.YourBadge {
+  position: absolute;
+  top: 8px; left: 8px;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  z-index: 2;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.WideTile.IsYours .WideTileThumb,
+.GameTile.IsYours .GameTileThumb {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(51, 95, 255, 0.16);
+}
+.HideHL .YourBadge { display: none; }
+.HideHL .WideTile.IsYours .WideTileThumb,
+.HideHL .GameTile.IsYours .GameTileThumb {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Search grid & charts grid spacing */
+.SquareGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 24px 16px;
+  padding: 6px;
+  margin: -6px;
+}
+.ChartsSection { margin-bottom: 32px; }
+
+/* Shimmer / loading */
+.Shimmer {
+  background: linear-gradient(90deg, var(--shimmer-a) 25%, var(--shimmer-b) 50%, var(--shimmer-a) 75%);
+  background-size: 200% 100%;
+  animation: Sh 1.4s infinite linear;
+}
+@keyframes Sh { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.SkeletonLine { height: 16px; width: 85%; margin: 8px 0 6px; border-radius: 4px; }
+.SkeletonLine.Short { height: 12px; width: 50%; }
+
+.LoadingBar {
+  position: fixed;
+  top: var(--header-h);
+  left: var(--sidebar-w);
+  right: 0;
+  height: 2px;
+  z-index: 110;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.LoadingBar.Visible { opacity: 1; }
+.LoadingBarInner {
+  width: 35%;
+  height: 100%;
+  background: var(--blue);
+  animation: LoadSlide 1.1s infinite ease-in-out;
+}
+@keyframes LoadSlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+
+/* ────────────────────────────────────────
+   CTR PREVIEW DRAWER
+──────────────────────────────────────── */
+.DrawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  display: none;
+}
+.Drawer {
+  position: fixed;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  max-width: 100vw;
+  z-index: 200;
+  background: var(--surface-0);
+  border-left: 1px solid var(--stroke);
+  box-shadow: -8px 0 28px rgba(18, 18, 21, 0.14);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(105%);
+  transition: transform 0.22s cubic-bezier(0.25, 0.7, 0.3, 1);
+  visibility: hidden;
+}
+[data-theme="dark"] .Drawer { box-shadow: -8px 0 28px rgba(0, 0, 0, 0.5); }
+.DrawerOpen .Drawer { transform: translateX(0); visibility: visible; }
+
+.DrawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  flex-shrink: 0;
+  padding: 0 14px 0 16px;
+  border-bottom: 1px solid var(--stroke);
+}
+.DrawerTitleWrap { display: flex; align-items: center; gap: 8px; }
+.DrawerBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.DrawerTitle { font-size: 18px; font-weight: 700; color: var(--content-emphasis); }
+.IconBtn {
+  width: 32px; height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--content-default);
+  cursor: pointer;
+}
+.IconBtn:hover { background: var(--fill-100); color: var(--content-emphasis); }
+.IconBtn svg { width: 18px; height: 18px; }
+
+.DrawerBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.DrawerBody::-webkit-scrollbar { width: 6px; }
+.DrawerBody::-webkit-scrollbar-thumb { background: var(--fill-200); border-radius: 3px; }
+
+.Field { display: flex; flex-direction: column; gap: 6px; }
+.FieldLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--content-emphasis);
+}
+.FieldHint { font-size: 12px; font-weight: 400; color: var(--content-muted); }
+.TextInput {
+  height: 40px;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--fill-100);
+  color: var(--content-emphasis);
+  font-size: 16px;
+  padding: 0 12px;
+  outline: none;
+  transition: border-color 0.1s ease, background 0.1s ease;
+}
+.TextInput::placeholder { color: var(--content-placeholder); }
+.TextInput:focus { border-color: var(--content-emphasis); background: var(--surface-0); }
+.TwoCol { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.UploadZone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88px;
+  border: 1.5px dashed var(--stroke-strong);
+  border-radius: 8px;
+  background: var(--surface-100);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.1s ease, background 0.1s ease;
+}
+.UploadZone:hover { border-color: var(--blue); background: var(--blue-soft); }
+.UploadZone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.UploadPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 12px;
+  pointer-events: none;
+  color: var(--content-default);
+}
+.UploadPlaceholder svg { width: 22px; height: 22px; margin-bottom: 2px; opacity: 0.85; }
+.UploadTitle { font-size: 13px; font-weight: 600; color: var(--content-emphasis); }
+.UploadSub { font-size: 11px; color: var(--content-muted); }
+.UploadPreview {
+  position: relative;
+  width: 100%;
+  height: 96px;
+  pointer-events: none;
+}
+.UploadPreview img { width: 100%; height: 100%; object-fit: cover; }
+.UploadHover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 18, 21, 0.55);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.UploadZone.HasImg:hover .UploadHover { opacity: 1; }
+.UploadZone.HasImg .UploadPlaceholder { display: none; }
+
+.Divider { height: 1px; background: var(--stroke); flex-shrink: 0; }
+
+.ToggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--content-emphasis);
+}
+.Switch {
+  position: relative;
+  width: 40px; height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill-300);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+  padding: 0;
+}
+.SwitchKnob {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+.Switch.On { background: var(--blue); }
+.Switch.On .SwitchKnob { transform: translateX(16px); }
+
+.SoftBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--fill-100);
+  color: var(--content-emphasis);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+.SoftBtn:hover { background: var(--fill-200); }
+.SoftBtn svg { width: 16px; height: 16px; }
+.SoftBtn:disabled { opacity: 0.45; cursor: default; }
+.PositionRow { display: grid; grid-template-columns: 1fr 40px; gap: 8px; }
+.PositionRow .SoftBtn { height: 40px; padding: 0; }
+.SoftBtn.Full { flex-shrink: 0; width: 100%; height: 36px; }
+
+.DrawerNote {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--content-muted);
+}
+.StatusText {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--content-muted);
+  min-height: 18px;
+}
+
+/* ────────────────────────────────────────
+   RESPONSIVE
+──────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .Carousel.ContinueRow { --cols: 5; }
+  .WideGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1024px) {
+  .Carousel.ContinueRow { --cols: 4; }
+  .TopNavItem { padding: 0 9px; }
+  .HeaderBtn span { display: none; }
+  .HeaderBtn { padding: 0 8px; }
+}
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  .TopBar { grid-template-columns: auto minmax(0, 1fr) auto; padding: 0 8px; gap: 6px; }
+  .LogoCell { padding: 0 4px; }
+  .TopNav { display: none; }
+  .SideNav { display: none; }
+  .Main { margin-left: 0; }
+  .LoadingBar { left: 0; }
+  .Feed { width: calc(100vw - 32px); padding: 16px 0 64px; }
+  .WideGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .Carousel.ContinueRow { --cols: 4; }
+  .DrawerBackdrop { display: block; }
+  .DrawerOpen .DrawerBackdrop { opacity: 1; pointer-events: auto; }
+  .Drawer { top: 0; width: 340px; max-width: 92vw; }
+}
+@media (max-width: 760px) {
+  .TopSearchCell { padding: 0 4px; }
+  .RobuxChip span { display: none; }
+  .HeaderIconBtn.RobuxChip { width: 32px; padding: 0; }
+  .WideGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .Carousel.ContinueRow { --cols: 3; }
+  .Carousel.SquareRow { grid-auto-columns: 130px; }
+  .SquareGrid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .PageTitle { font-size: 26px; line-height: 32px; }
+  .ArrowBtn { display: none; }
+}
+@media (max-width: 520px) {
+  .Carousel.ContinueRow { --cols: 2.4; }
+  .WideGrid { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .SquareGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .HeaderAvatar { display: none; }
+  .Feed { width: calc(100vw - 24px); }
+}

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CTR Preview</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════ TOP BAR ══════════ -->
+<header class="TopBar">
+  <div class="LogoCell">
+    <button class="LogoBtn" type="button" data-view="home">CTR Preview</button>
+  </div>
+
+  <nav class="TopNav" aria-label="Main navigation">
+    <a class="TopNavItem Active" href="#" data-view="home">Home</a>
+    <a class="TopNavItem" href="#" data-view="charts">Charts</a>
+    <a class="TopNavItem" href="#" data-noop>Marketplace</a>
+    <a class="TopNavItem" href="#" data-noop>Create</a>
+    <a class="TopNavItem" href="#" data-noop>Robux</a>
+  </nav>
+
+  <div class="TopSearchCell">
+    <div class="TopSearch" role="search">
+      <svg class="TopSearchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
+      </svg>
+      <input class="SearchInput" id="SearchInput" type="search" placeholder="Search" maxlength="120" autocomplete="off" spellcheck="false" aria-label="Search">
+    </div>
+  </div>
+
+  <div class="TopRight">
+    <button class="HeaderBtn" id="PreviewBtn" type="button" title="Your game, other games and position" aria-controls="Drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h8M16 7h4M4 17h4M12 17h8"></path>
+        <circle cx="14" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle>
+      </svg>
+      <span>Your game</span>
+    </button>
+
+    <button class="HeaderIconBtn RobuxChip" type="button" title="Robux" data-noop>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1.8 3.6 6.4v11.2L12 22.2l8.4-4.6V6.4L12 1.8Zm0 4.6 4.7 2.6v6L12 17.6l-4.7-2.6v-6L12 6.4Z"></path>
+      </svg>
+      <span>0</span>
+    </button>
+
+    <button class="HeaderIconBtn" type="button" title="Notifications" data-noop aria-label="Notifications">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+        <path d="M10 21h4"></path>
+      </svg>
+      <span class="NotifDot"></span>
+    </button>
+
+    <button class="HeaderAvatar" type="button" title="Profile" data-noop aria-label="Profile">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9" r="4"></circle><path d="M4 22c0-4.4 3.6-7 8-7s8 2.6 8 7z"></path></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════ LEFT SIDE NAV ══════════ -->
+<aside class="SideNav" aria-label="Side navigation">
+  <a class="SideNavItem Active" href="#" data-view="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3.5 10.5 12 3.5l8.5 7"></path>
+      <path d="M5.5 9.5V20h13V9.5"></path>
+      <path d="M9.8 20v-5.5h4.4V20"></path>
+    </svg>
+    <span>Home</span>
+  </a>
+  <a class="SideNavItem" href="#" data-noop>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="3.6"></circle>
+      <path d="M4.5 20.2c.7-3.7 3.6-6.2 7.5-6.2s6.8 2.5 7.5 6.2"></path>
+    </svg>
+    <span>Profile</span>
+  </a>
+  <a class="SideNavItem" href="#" data-noop>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="8.5" r="3"></circle>
+      <path d="M3.5 19.5c0-3 2.5-5.4 5.5-5.4s5.5 2.4 5.5 5.4"></path>
+      <path d="M16 5.8a3 3 0 0 1 0 5.4"></path>
+      <path d="M17.4 14.4c1.9.7 3.1 2.6 3.1 5.1"></path>
+    </svg>
+    <span>Communities</span>
+  </a>
+  <a class="SideNavItem" href="#" data-noop>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 5.5h16v11.5H10l-4.5 3.2V17H4z"></path>
+      <path d="M8 10.2h8M8 13.2h5"></path>
+    </svg>
+    <span>Messages</span>
+  </a>
+  <a class="SideNavItem" href="#" data-noop>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="8.2" cy="8" r="3.2"></circle>
+      <path d="M2.8 19.5c0-3 2.4-5.5 5.4-5.5s5.4 2.5 5.4 5.5"></path>
+      <circle cx="16.8" cy="9" r="2.6"></circle>
+      <path d="M15.4 14.3c3 .2 5.4 2.5 5.4 5.2"></path>
+    </svg>
+    <span>Friends</span>
+  </a>
+  <a class="SideNavItem" href="#" data-noop>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="6.2" r="3"></circle>
+      <path d="M6.5 14.2 12 12l5.5 2.2v3.3L12 20l-5.5-2.5z"></path>
+      <path d="M12 12v8M9.6 4.8 12 6.2l2.4-1.4"></path>
+    </svg>
+    <span>Avatar</span>
+  </a>
+  <a class="SideNavItem" href="#" data-noop>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 8.5h12a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7.5a2 2 0 0 1 2-2Z"></path>
+      <path d="M8.5 8.5V6.8a3.5 3.5 0 0 1 7 0v1.7"></path>
+      <path d="M4 13h16"></path>
+    </svg>
+    <span>Inventory</span>
+  </a>
+  <a class="SideNavItem" href="#" data-noop>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 8.5h13.5M14 5l3.5 3.5L14 12"></path>
+      <path d="M20 15.5H6.5M10 12l-3.5 3.5L10 19"></path>
+    </svg>
+    <span>Trade</span>
+  </a>
+</aside>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="Main">
+  <div class="LoadingBar" id="LoadingBar"><div class="LoadingBarInner"></div></div>
+
+  <div class="Feed">
+
+    <!-- HOME -->
+    <section class="PageView Show" id="homePage">
+      <div class="Section">
+        <div class="SectionHead">
+          <h2 class="SectionTitle">Continue</h2>
+        </div>
+        <div class="CarouselWrap">
+          <button class="ArrowBtn ArrowPrev" type="button" data-dir="-1" aria-label="Scroll left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <div class="Carousel ContinueRow" id="ContinueRow"></div>
+          <button class="ArrowBtn ArrowNext" type="button" data-dir="1" aria-label="Scroll right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="Section">
+        <div class="SectionHead">
+          <h2 class="SectionTitle">Recommended For You</h2>
+          <a class="SeeAll" href="#" data-view="charts">See All
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+        <div class="WideGrid" id="RecGrid"></div>
+      </div>
+
+      <div class="Section">
+        <div class="SectionHead">
+          <h2 class="SectionTitle">Today's Picks</h2>
+          <a class="SeeAll" href="#" data-view="charts">See All
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+        <div class="WideGrid" id="PicksGrid"></div>
+      </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="PageView" id="chartsPage">
+      <div class="PageHeaderRow">
+        <h1 class="PageTitle">Charts</h1>
+      </div>
+      <div class="FilterPills" aria-label="Chart filters">
+        <span class="FilterPill Active">Computer</span>
+        <span class="FilterPill">All Devices</span>
+      </div>
+
+      <div class="ChartsSection">
+        <div class="SectionHead">
+          <h2 class="SectionTitle">Top Trending</h2>
+        </div>
+        <div class="CarouselWrap">
+          <button class="ArrowBtn ArrowPrev" type="button" data-dir="-1" aria-label="Scroll left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <div class="Carousel SquareRow" id="TrendRow"></div>
+          <button class="ArrowBtn ArrowNext" type="button" data-dir="1" aria-label="Scroll right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ChartsSection">
+        <div class="SectionHead">
+          <h2 class="SectionTitle">Up-and-Coming</h2>
+        </div>
+        <div class="CarouselWrap">
+          <button class="ArrowBtn ArrowPrev" type="button" data-dir="-1" aria-label="Scroll left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <div class="Carousel SquareRow" id="UpcomingRow"></div>
+          <button class="ArrowBtn ArrowNext" type="button" data-dir="1" aria-label="Scroll right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ChartsSection">
+        <div class="SectionHead">
+          <h2 class="SectionTitle">Top Playing Now</h2>
+        </div>
+        <div class="CarouselWrap">
+          <button class="ArrowBtn ArrowPrev" type="button" data-dir="-1" aria-label="Scroll left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <div class="Carousel SquareRow" id="TopPlayingRow"></div>
+          <button class="ArrowBtn ArrowNext" type="button" data-dir="1" aria-label="Scroll right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ChartsSection">
+        <div class="SectionHead">
+          <h2 class="SectionTitle">Fun with Friends</h2>
+        </div>
+        <div class="CarouselWrap">
+          <button class="ArrowBtn ArrowPrev" type="button" data-dir="-1" aria-label="Scroll left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <div class="Carousel SquareRow" id="FriendsRow"></div>
+          <button class="ArrowBtn ArrowNext" type="button" data-dir="1" aria-label="Scroll right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ChartsSection">
+        <div class="SectionHead">
+          <h2 class="SectionTitle">Top Revisited</h2>
+        </div>
+        <div class="CarouselWrap">
+          <button class="ArrowBtn ArrowPrev" type="button" data-dir="-1" aria-label="Scroll left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <div class="Carousel SquareRow" id="RevisitedRow"></div>
+          <button class="ArrowBtn ArrowNext" type="button" data-dir="1" aria-label="Scroll right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="PageView" id="searchPage">
+      <div class="PageHeaderRow">
+        <h1 class="PageTitle" id="SearchTitle">Results</h1>
+      </div>
+      <div class="SquareGrid" id="SearchGrid"></div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ══════════ CTR PREVIEW DRAWER ══════════ -->
+<div class="DrawerBackdrop" id="DrawerBackdrop"></div>
+<aside class="Drawer" id="Drawer" aria-hidden="true" aria-label="CTR Preview controls">
+  <div class="DrawerHead">
+    <div class="DrawerTitleWrap">
+      <span class="DrawerBadge">CTR</span>
+      <span class="DrawerTitle">Preview</span>
+    </div>
+    <button class="IconBtn" id="DrawerClose" type="button" aria-label="Close preview controls">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+
+  <div class="DrawerBody">
+    <div class="Field">
+      <label class="FieldLabel" for="IconInput">Game Icon <span class="FieldHint">512×512 recommended</span></label>
+      <label class="UploadZone" id="IconZone">
+        <input type="file" id="IconInput" accept="image/*">
+        <div class="UploadPlaceholder" id="IconPlaceholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="15" rx="2"></rect>
+            <circle cx="8.5" cy="9.5" r="1.5"></circle>
+            <path d="m21 15.5-5-4.5-9.5 8.5"></path>
+          </svg>
+          <span class="UploadTitle">Upload icon</span>
+          <span class="UploadSub">Recommended 512×512</span>
+        </div>
+        <div class="UploadPreview" id="IconPreview" hidden>
+          <img alt="Game icon preview">
+          <span class="UploadHover">Change</span>
+        </div>
+      </label>
+    </div>
+
+    <div class="Field">
+      <label class="FieldLabel" for="ThumbInput">Thumbnail <span class="FieldHint">1920×1080 recommended</span></label>
+      <label class="UploadZone" id="ThumbZone">
+        <input type="file" id="ThumbInput" accept="image/*">
+        <div class="UploadPlaceholder" id="ThumbPlaceholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="15" rx="2"></rect>
+            <circle cx="8.5" cy="9.5" r="1.5"></circle>
+            <path d="m21 15.5-5-4.5-9.5 8.5"></path>
+          </svg>
+          <span class="UploadTitle">Upload thumbnail</span>
+          <span class="UploadSub">Recommended 1920×1080</span>
+        </div>
+        <div class="UploadPreview" id="ThumbPreview" hidden>
+          <img alt="Thumbnail preview">
+          <span class="UploadHover">Change</span>
+        </div>
+      </label>
+    </div>
+
+    <div class="Field">
+      <label class="FieldLabel" for="GameName">Game Name</label>
+      <input class="TextInput" id="GameName" type="text" value="My Awesome Game" placeholder="Game name" maxlength="80">
+    </div>
+
+    <div class="Field">
+      <span class="FieldLabel">Stats</span>
+      <div class="TwoCol">
+        <input class="TextInput" id="GameLike" type="text" value="95%" placeholder="Like %" aria-label="Like percentage">
+        <input class="TextInput" id="GamePlayers" type="text" value="12.3K" placeholder="Players" aria-label="Players">
+      </div>
+    </div>
+
+    <div class="Divider"></div>
+
+    <div class="Field">
+      <span class="FieldLabel">Other games</span>
+      <div class="TwoCol">
+        <button class="SoftBtn" id="ShuffleGamesBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg> Shuffle</button>
+        <button class="SoftBtn" id="LatestBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-.6 4M20 4v7h-7"></path></svg> Get latest</button>
+      </div>
+      <div class="ToggleRow">
+        <span>Pin these games</span>
+        <button class="Switch" id="PinToggle" type="button" role="switch" aria-checked="false" aria-label="Pin these games"><span class="SwitchKnob"></span></button>
+      </div>
+      <div class="DrawerNote" id="PinNote"></div>
+    </div>
+
+    <div class="Field">
+      <label class="FieldLabel" for="PositionMode">Your position</label>
+      <div class="PositionRow">
+        <select class="TextInput" id="PositionMode">
+          <option value="random">Random</option>
+          <option value="newest">Newest game's place</option>
+          <option value="first">First</option>
+        </select>
+        <button class="SoftBtn" id="ShufflePositionBtn" type="button" aria-label="Shuffle position" title="Shuffle position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg></button>
+      </div>
+      <div class="DrawerNote" id="PositionNote"></div>
+    </div>
+
+    <div class="Divider"></div>
+
+    <div class="ToggleRow">
+      <span>Highlight your game</span>
+      <button class="Switch On" id="HlToggle" type="button" role="switch" aria-checked="true" aria-label="Highlight your game"><span class="SwitchKnob"></span></button>
+    </div>
+    <div class="ToggleRow">
+      <span>Dark mode</span>
+      <button class="Switch" id="ThemeToggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="SwitchKnob"></span></button>
+    </div>
+
+    <button class="SoftBtn Full" id="ResetBtn" type="button">Reset your game</button>
+
+    <div class="DrawerNote">Your images stay in this browser. Not affiliated with Roblox.</div>
+    <div class="StatusText" id="StatusText">Loading game data…</div>
+  </div>
+</aside>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
