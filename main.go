@@ -1,4 +1,4 @@
-// Command ctrpreview shows your Roblox icon and thumbnail among real, current games.
+// Command roctrpreview shows your Roblox icon and thumbnail among real, current games.
 package main
 
 import (
@@ -20,9 +20,9 @@ import (
 // version is set by the release build.
 var version = "dev"
 
-const usage = `ctrpreview - see your Roblox icon and thumbnail among real, current games
+const usage = `roctrpreview - see your Roblox icon and thumbnail among real, current games
 
-Usage: ctrpreview <command> [flags]
+Usage: roctrpreview <command> [flags]
 
   open      start if needed and open the preview in your browser
   start     start in the background
@@ -33,9 +33,9 @@ Usage: ctrpreview <command> [flags]
   version   print the version
 
 Flags:
-  --port N   port to use (default 8765, or CTRPREVIEW_PORT).
+  --port N   port to use (default 8765, or ROCTRPREVIEW_PORT).
              If the default is taken, start and open try the next 20.
-  --host H   address to listen on (default 127.0.0.1, or CTRPREVIEW_HOST)
+  --host H   address to listen on (default 127.0.0.1, or ROCTRPREVIEW_HOST)
   --json     machine-readable output
 `
 
@@ -68,7 +68,7 @@ type result struct {
 func main() {
 	if err := run(os.Args[1:], os.Stdout); err != nil {
 		if !errors.Is(err, errReported) {
-			fmt.Fprintln(os.Stderr, "ctrpreview:", err)
+			fmt.Fprintln(os.Stderr, "roctrpreview:", err)
 		}
 		os.Exit(1)
 	}
@@ -88,7 +88,7 @@ func run(args []string, out io.Writer) error {
 		fmt.Fprint(out, usage)
 		return nil
 	case "version", "--version":
-		fmt.Fprintln(out, "ctrpreview", version)
+		fmt.Fprintln(out, "roctrpreview", version)
 		return nil
 	}
 
@@ -122,7 +122,7 @@ func run(args []string, out io.Writer) error {
 	case "stop":
 		res, err = stop(opts)
 	default:
-		return fmt.Errorf("unknown command %q (try ctrpreview help)", command)
+		return fmt.Errorf("unknown command %q (try roctrpreview help)", command)
 	}
 	if err != nil {
 		if opts.json {
@@ -141,17 +141,17 @@ func run(args []string, out io.Writer) error {
 
 func parseOptions(args []string) (options, error) {
 	opts := options{host: "127.0.0.1", port: 8765}
-	if v := os.Getenv("CTRPREVIEW_HOST"); v != "" {
+	if v := os.Getenv("ROCTRPREVIEW_HOST"); v != "" {
 		opts.host = v
 	}
-	if v := os.Getenv("CTRPREVIEW_PORT"); v != "" {
+	if v := os.Getenv("ROCTRPREVIEW_PORT"); v != "" {
 		port, err := strconv.Atoi(v)
 		if err != nil {
-			return opts, fmt.Errorf("CTRPREVIEW_PORT is not a number: %q", v)
+			return opts, fmt.Errorf("ROCTRPREVIEW_PORT is not a number: %q", v)
 		}
 		opts.port = port
 	}
-	flags := flag.NewFlagSet("ctrpreview", flag.ContinueOnError)
+	flags := flag.NewFlagSet("roctrpreview", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 	flags.StringVar(&opts.host, "host", opts.host, "")
 	flags.IntVar(&opts.port, "port", opts.port, "")
@@ -168,7 +168,7 @@ func parseOptions(args []string) (options, error) {
 	if err != nil {
 		return opts, err
 	}
-	opts.dir = filepath.Join(base, "ctrpreview")
+	opts.dir = filepath.Join(base, "roctrpreview")
 	return opts, os.MkdirAll(opts.dir, 0o755)
 }
 
@@ -181,7 +181,7 @@ func pageURL(host string, port int) string {
 	return "http://" + net.JoinHostPort(host, strconv.Itoa(port)) + "/"
 }
 
-// probe returns nil unless a ctrpreview server answers at pageURL.
+// probe returns nil unless a roctrpreview server answers at pageURL.
 func probe(url string) *health {
 	client := http.Client{Timeout: time.Second}
 	res, err := client.Get(url + "api/health")

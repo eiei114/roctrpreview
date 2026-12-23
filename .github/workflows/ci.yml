@@ -27,8 +27,8 @@ jobs:
       - name: Start, find and stop the background server
         shell: bash
         run: |
-          go build -o ctrpreview.exe .
-          ./ctrpreview.exe start --json
-          ./ctrpreview.exe status | grep "Running at"
-          ./ctrpreview.exe stop
-          ./ctrpreview.exe status | grep "Not running"
+          go build -o roctrpreview.exe .
+          ./roctrpreview.exe start --json
+          ./roctrpreview.exe status | grep "Running at"
+          ./roctrpreview.exe stop
+          ./roctrpreview.exe status | grep "Not running"

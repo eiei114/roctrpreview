@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-const appID = "ctrpreview"
+const appID = "roctrpreview"
 
 //go:embed web/index.html web/style.css web/app.js web/lineup.js web/favicon.svg web/template-icon.svg web/template-thumbnail.svg
 var webFiles embed.FS
@@ -81,6 +81,6 @@ func serve(host string, port int, dir string) error {
 	if err != nil {
 		return err
 	}
-	logf("CTR Preview %s on %s", version, pageURL(host, port))
+	logf("RoCTR Preview %s on %s", version, pageURL(host, port))
 	return http.Serve(listener, newHandler(newClient(dir)))
 }

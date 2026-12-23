@@ -1,7 +1,7 @@
 import { ROWS, buildRows, newestIndex, yourIndex } from "./lineup.js";
 
 const DEFAULTS = { name: "My Awesome Game", like: "95%", players: "12.3K", icon: "template-icon.svg", thumb: "template-thumbnail.svg" };
-const PIN_KEY = "ctrpreview.pinned";
+const PIN_KEY = "roctrpreview.pinned";
 
 const yours = { ...DEFAULTS };
 let charts = null; // latest answer from /api/charts

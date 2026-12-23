@@ -105,7 +105,7 @@ func httpGet(rawURL string, out any) error {
 	if err != nil {
 		return err
 	}
-	req.Header.Set("User-Agent", "ctrpreview/"+version+" (+https://github.com/eiei114/ctrpreview)")
+	req.Header.Set("User-Agent", "roctrpreview/"+version+" (+https://github.com/eiei114/roctrpreview)")
 	req.Header.Set("Accept", "application/json")
 	res, err := httpClient.Do(req)
 	if err != nil {

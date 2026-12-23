@@ -1,4 +1,4 @@
-# ctrpreview
+# RoCTR Preview
 
 See your Roblox icon and thumbnail among real, current games before you publish them.
 
@@ -11,18 +11,18 @@ It is one program with no dependencies. It serves a page on your own machine tha
 With [mise](https://mise.jdx.dev):
 
 ```bash
-mise use -g github:eiei114/ctrpreview
-ctrpreview open
+mise use -g github:eiei114/roctrpreview
+roctrpreview open
 ```
 
 To pin it for a project instead, add this to its `mise.toml`:
 
 ```toml
 [tools]
-"github:eiei114/ctrpreview" = "0.1.0"
+"github:eiei114/roctrpreview" = "0.2.0"
 ```
 
-Without mise, download the file for your system from [Releases](https://github.com/eiei114/ctrpreview/releases), or run `go install github.com/eiei114/ctrpreview@latest`.
+Without mise, download the file for your system from [Releases](https://github.com/eiei114/roctrpreview/releases), or run `go install github.com/eiei114/roctrpreview@latest`.
 
 ## Use
 
@@ -43,14 +43,14 @@ The pin is stored in the browser for the address you use, so it does not follow 
 
 | Command | |
 |---|---|
-| `ctrpreview open` | Start if needed and open the browser |
-| `ctrpreview start` | Start in the background |
-| `ctrpreview status` | Show whether it is running, and its URL |
-| `ctrpreview stop` | Stop it |
-| `ctrpreview serve` | Run in the foreground |
-| `ctrpreview doctor` | Check the data folder, the server and the Roblox connection |
+| `roctrpreview open` | Start if needed and open the browser |
+| `roctrpreview start` | Start in the background |
+| `roctrpreview status` | Show whether it is running, and its URL |
+| `roctrpreview stop` | Stop it |
+| `roctrpreview serve` | Run in the foreground |
+| `roctrpreview doctor` | Check the data folder, the server and the Roblox connection |
 
-`--port`, `--host` and `--json` work with each of them, and `CTRPREVIEW_PORT` and `CTRPREVIEW_HOST` change the defaults. The default is `http://127.0.0.1:8765/`. If that port is taken, `start` and `open` use the next free one.
+`--port`, `--host` and `--json` work with each of them, and `ROCTRPREVIEW_PORT` and `ROCTRPREVIEW_HOST` change the defaults. The default is `http://127.0.0.1:8765/`. If that port is taken, `start` and `open` use the next free one.
 
 ## Data
 
@@ -63,8 +63,8 @@ These APIs are not documented for this use and can change.
 自分の Roblox ゲームのアイコンとサムネイルを、いま実際に並んでいるゲームの中に置いて見え方を確かめるツールです。
 
 ```bash
-mise use -g github:eiei114/ctrpreview
-ctrpreview open
+mise use -g github:eiei114/roctrpreview
+roctrpreview open
 ```
 
 右上の **Your game** から画像・名前・数字を入れます。

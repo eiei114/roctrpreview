@@ -23,8 +23,8 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           mkdir dist
           build() { # GOOS GOARCH name-in-asset
-            local name="ctrpreview-$version-$3" exe=ctrpreview
-            if [ "$1" = windows ]; then exe=ctrpreview.exe; fi
+            local name="roctrpreview-$version-$3" exe=roctrpreview
+            if [ "$1" = windows ]; then exe=roctrpreview.exe; fi
             mkdir "$name"
             CGO_ENABLED=0 GOOS=$1 GOARCH=$2 go build -trimpath -ldflags "-s -w -X main.version=$version" -o "$name/$exe" .
             cp README.md LICENSE "$name/"
@@ -43,4 +43,4 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "ctrpreview ${GITHUB_REF_NAME#v}" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "roctrpreview ${GITHUB_REF_NAME#v}" --generate-notes
